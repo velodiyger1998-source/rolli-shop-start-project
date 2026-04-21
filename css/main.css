@@ -199,3 +199,145 @@ h3, h4 {
 .none {
 	display: none;
 }
+
+/* Общие стили карточки */
+.auth-card {
+    border: none;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    overflow: hidden;
+    background: #fff;
+}
+
+/* Переключатель Вход/Регистрация */
+.auth-tabs {
+    display: flex;
+    background: #f8f9fa;
+    border-bottom: 1px solid #eee;
+}
+
+.auth-tab {
+    flex: 1;
+    border: none;
+    padding: 12px;
+    background: none;
+    font-weight: 600;
+    color: #888;
+    transition: 0.3s;
+    outline: none !important;
+}
+
+.auth-tab.active {
+    color: #000;
+    background: #fff;
+    border-bottom: 3px solid #ffc107;
+}
+
+/* Поля ввода */
+.auth-card .form-control {
+    border: 1px solid #e1e1e1;
+    padding: 12px 15px;
+    font-size: 0.95rem;
+    transition: 0.3s;
+}
+
+.auth-card .form-control:focus {
+    border-color: #ffc107;
+    box-shadow: 0 0 0 4px rgba(255, 193, 7, 0.1);
+}
+
+/* Кнопка */
+.btn-auth {
+    background: linear-gradient(45deg, #ffc107, #ffb300);
+    color: #000;
+    border: none;
+    padding: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.btn-auth:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 193, 7, 0.3);
+}
+
+/* Аватарка в профиле */
+.user-avatar {
+    width: 60px;
+    height: 60px;
+    background: #fff3cd;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    font-size: 1.5rem;
+}
+
+.auth-tab {
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+}
+.auth-tab.active {
+    color: #ffc107 !important;
+    border-bottom: 3px solid #ffc107 !important;
+}
+.d-none { display: none !important; }
+
+
+.user-top-bar {
+    padding: 10px 0;
+    background-color: #f8f9fa; /* Светлый фон панели */
+    border-bottom: 1px solid #eee;
+}
+
+#header-user {
+    display: inline-block;
+    font-size: 14px;
+}
+
+#header-user span {
+    font-weight: bold;
+    color: #ffc107;
+    margin-right: 15px;
+}
+
+.btn-logout {
+    color: #dc3545;
+    text-decoration: none;
+    border: 1px solid #dc3545;
+    background: white;
+    padding: 3px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: 0.3s;
+}
+
+.btn-logout:hover {
+    background-color: #dc3545;
+    color: white;
+}
+
+
+.pass-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+#togglePassword {
+    position: absolute;
+    right: 12px;
+    top: 7px; /* Настройте высоту, чтобы было по центру */
+    cursor: pointer;
+    font-size: 1.2rem;
+    z-index: 10;
+    user-select: none; /* Чтобы нельзя было случайно выделить текст глазика */
+    opacity: 0.3;      /* По умолчанию пароль скрыт, глазик тусклый */
+    transition: 0.2s;
+}
+
+#password {
+    padding-right: 40px; /* Чтобы текст пароля не заходил под глазик */
+}
+

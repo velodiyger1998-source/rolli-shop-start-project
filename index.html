@@ -1,99 +1,128 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
-	<title>Магазин роллов</title>
-	<link rel="stylesheet" href="libs/bootstrap/css/bootstrap.min.css">
-	<link rel="stylesheet" href="css/main.css">
-	<link href="https://fonts.googleapis.com/css?family=Merriweather:300,400,400i,700&amp;subset=cyrillic-ext" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+    <title>Магазин роллов</title>
+  
+    <link rel="stylesheet" href="libs/bootstrap/css/bootstrap.min.css">
 
+    <link rel="stylesheet" href="css/main.css">
+    <link href="https://fonts.googleapis.com/css?family=Merriweather:300,400,400i,700&amp;subset=cyrillic-ext" rel="stylesheet">
 </head>
 
 <body>
 
-	<header class="header">
-		<div class="container text-center">
-			<img src="img/logo/logo.svg" width="92" alt="Суши и пицца">
-			<div class="display-4">Доставка роллов</div>
-			<p class="lead">Оперативно и вкусно</p>
-		</div>
-	</header>
+    <div class="user-top-bar">
+        <div class="container text-right">
+            <div id="header-user"></div> 
+        </div>
+    </div>
 
-	<div class="container mb-5">
-		<div class="row">
+    <header class="header">
+        <div class="container text-center">
+            <img src="img/logo/logo.svg" width="92" alt="Суши и пицца">
+            <div class="display-4">Доставка роллов</div>
+            <p class="lead">Оперативно и вкусно</p>
+        </div>
+    </header>
 
-			<!--Товары  -->
-			<div class="col-md-8">
-				<div class="row" id="products-container">
-				</div>
-			</div>
+    <!-- БЛОК АВТОРИЗАЦИИ -->
+    <div id="auth-container" class="container mb-5">
+        <div class="row justify-content-center">
+            <div class="col-md-5">
+                <div class="card auth-card">
+                    <div class="auth-tabs d-flex" id="auth-tabs">
+                        <button type="button" class="auth-tab active" onclick="switchAuth('login')">Вход</button>
+                        <button type="button" class="auth-tab" onclick="switchAuth('register')">Регистрация</button>
+                    </div>
+                    <div class="card-body p-4">
+                        <h4 class="card-title text-center mb-4" id="auth-title">С возвращением!</h4>
+                    <form id="login-form">
+    <!-- Добавили autocomplete="username" -->
+    <input type="text" id="username" class="form-control mb-3" placeholder="Логин" required autocomplete="username">
+    
+    <input type="email" id="user-email" class="form-control mb-3 d-none" placeholder="Email" autocomplete="email">
+    
+    <div class="pass-wrapper">
+        <!-- Добавили autocomplete="current-password" -->
+        <input type="password" id="password" class="form-control mb-4" placeholder="Пароль" required autocomplete="current-password">
+        <span id="togglePassword">👁️</span>
+    </div>
 
+    <!-- НОВЫЙ БЛОК: Чекбокс "Запомнить меня" -->
+    <div class="form-check mb-3 text-left">
+        <input class="form-check-input" type="checkbox" id="rememberMe">
+        <label class="form-check-label" for="rememberMe" style="cursor:pointer">Запомнить меня</label>
+    </div>
 
-			<!-- Корзина -->
-			<div class="col-md-4">
+    <button type="submit" id="auth-submit-btn" class="btn btn-warning w-100 fw-bold">Войти</button>
+</form>
 
-				<!-- Корзина -->
-				<div class="card mb-4">
-					<div class="card-body">
-						<h5 class="card-title">Ваш заказ</h4>
-						<div data-cart-empty class="alert alert-secondary" role="alert">
-							Корзина пуста
-						</div>
-						<!-- cart-wrapper -->
-						<div class="cart-wrapper">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
+    <div class="container mb-5">
+        <div class="row">
+            <!-- Товары -->
+            <div class="col-md-8">
+                <div class="row" id="products-container"></div>
+            </div>
 
+            <!-- Корзина -->
+            <div class="col-md-4">
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title">Ваш заказ</h5>
+                        <div data-cart-empty class="alert alert-secondary" role="alert">
+                            Корзина пуста
+                        </div>
+                        <div class="cart-wrapper"></div>
 
-						</div>
-						<!-- // cart-wrapper -->
+                        <div class="cart-total">
+                            <p data-cart-delivery class="none">
+                                <span class="h5">Доставка:</span> 
+                                <span class="delivery-cost">250 грн</span> <br>
+                                <span class="small">Бесплатно при заказе от 600 грн </span>
+                            </p>
+                            <p>
+                                <span class="h5">Итого:</span>
+                                <span class="total-price">0</span>
+                                <span class="rouble">грн</span>
+                            </p>
+                        </div>
+                    </div>
 
-						<!-- Стоимость заказа -->
-						<div class="cart-total">
-							<p data-cart-delivery class="none">
-								  <span class="h5">Доставка:</span> 
-								  <span class="delivery-cost">250 грн</span> <br>
-									<span class="small">Бесплатно при заказе от 600 грн </span>
-							</p>
-							<p>
-								  <span class="h5">Итого:</span>
-								  <span class="total-price">0</span>
-									<span class="rouble">грн</span>
-							</p>
-						</div>
-						<!-- // Стоимость заказа -->
+                    <!-- Оформить заказ (ИСПРАВЛЕНО: добавлен id="order-name" для работы JS) -->
+                    <div id="order-form" class="card-body border-top none">
+                        <h5 class="card-title">Оформить заказ</h5>
+                        <form>
+                            <div class="form-group mb-2">
+                                <input type="text" id="order-name" class="form-control" placeholder="Ваше имя">
+                            </div>
+                            <div class="form-group mb-2">
+                                <input type="text" class="form-control" placeholder="Ваш номер телефона">
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">Заказать</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
-					</div>
-
-					<!-- Оформить заказ -->
-					<div id="order-form" class="card-body border-top none">
-						<h5 class="card-title">Оформить заказ</h4>
-						<form>
-							<div class="form-group">
-								<input type="text" class="form-control" placeholder="Ваш номер телефона">
-							</div>
-							<button type="submit" class="btn btn-primary">Заказать</button>
-						</form>
-					</div>
-					<!-- // Оформить заказ -->
-
-				</div>
-				<!-- // Корзина -->
-
-
-			</div>
-		</div>
-	</div>
-
-	<!-- Подключаем скрипты -->
-	<script src="./js/renderProducts.js"></script>
-	<script src="./js/calcCartPrice.js"></script>
-  <script src="./js/toggleCartStatus.js"></script>
-	<script src="./js/counter.js"></script>
-	<script src="./js/cart-01.js"></script>
-
+    <!-- Скрипты -->
+    <script src="./js/auth.js"></script>
+    <script src="./js/renderProducts.js"></script>
+    <script src="./js/calcCartPrice.js"></script>
+    <script src="./js/toggleCartStatus.js"></script>
+    <script src="./js/counter.js"></script>
+    <script src="./js/cart-01.js"></script>
 
 </body>
-
 </html>
+
